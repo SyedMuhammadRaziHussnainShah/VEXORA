@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-luxury-black: #05070D;
+  --color-deep-navy: #071426;
+  --color-electric-blue: #087BFF;
+  --color-cyan-blue: #00C8FF;
+  --color-metallic-silver: #C8CED8;
+  --color-pure-white: #FFFFFF;
+
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #05070D;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #05070D;
+    color: #FFFFFF;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Subtle atmospheric grid for dark luxury engineering surfaces */
+.vexora-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(200, 206, 216, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(200, 206, 216, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Smooth compositor-only route enter animation */
+@keyframes vexoraPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vexora-page-enter {
+  animation: vexoraPageEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
