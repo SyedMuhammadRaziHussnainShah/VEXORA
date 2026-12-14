@@ -10,7 +10,11 @@ import {
   Phone,
   Send,
 } from 'lucide-react';
-import { AGENCY_INFO, CONTACT_SERVICE_OPTIONS } from '../config/agencyConfig';
+import {
+  AGENCY_INFO,
+  CONTACT_SERVICE_OPTIONS,
+  COUNTRY_OPTIONS,
+} from '../config/agencyConfig';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import {
   buildWhatsAppInquiryUrl,
@@ -22,15 +26,23 @@ import {
 
 interface ContactPageProps {
   preselectedService?: string | null;
+  preselectedPackage?: string | null;
+  preselectedCountry?: string | null;
 }
 
-export function ContactPage({ preselectedService }: ContactPageProps) {
+export function ContactPage({
+  preselectedService,
+  preselectedPackage,
+  preselectedCountry,
+}: ContactPageProps) {
   const [values, setValues] = useState<ContactFormValues>({
     fullName: '',
     email: '',
     phone: '',
     businessName: '',
+    country: preselectedCountry || COUNTRY_OPTIONS[0],
     service: preselectedService || CONTACT_SERVICE_OPTIONS[0],
+    selectedPackage: preselectedPackage || '',
     budget: '',
     projectDetails: '',
   });
@@ -41,15 +53,16 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (preselectedService) {
-      setValues((prev) => ({ ...prev, service: preselectedService }));
-    }
-  }, [preselectedService]);
+    setValues((prev) => ({
+      ...prev,
+      service: preselectedService || prev.service,
+      selectedPackage:
+        preselectedPackage !== undefined ? preselectedPackage || '' : prev.selectedPackage,
+      country: preselectedCountry || prev.country,
+    }));
+  }, [preselectedService, preselectedPackage, preselectedCountry]);
 
-  const handleChange = (
-    field: keyof ContactFormValues,
-    value: string,
-  ) => {
+  const handleChange = (field: keyof ContactFormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => {
@@ -101,8 +114,8 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
           Let&apos;s Build Something Great
         </h1>
         <p className="text-base leading-relaxed text-[#C8CED8] sm:text-lg">
-          Have a project, business idea, or question? Get in touch with our team. We&apos;d
-          love to understand your requirements and explore how we can help.
+          Have a project, business idea, or question? Get in touch with our remote team.
+          We work with clients across Pakistan, USA, UK, UAE, Canada, and Australia.
         </p>
       </header>
 
@@ -165,7 +178,7 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
               <div className="flex items-start gap-3.5">
                 <Globe className="mt-0.5 h-5 w-5 shrink-0 text-[#00C8FF]" aria-hidden="true" />
                 <div>
-                  <dt className="text-xs text-[#C8CED8]/70">Location</dt>
+                  <dt className="text-xs text-[#C8CED8]/70">Location &amp; Service Area</dt>
                   <dd className="mt-0.5 font-medium text-white">
                     {AGENCY_INFO.businessModel}
                   </dd>
@@ -236,10 +249,26 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 Project Inquiry Form
               </h2>
               <p className="text-xs text-[#C8CED8]/80">
-                Complete the fields below to prepare a structured WhatsApp inquiry with our
-                team.
+                Complete the fields below to prepare a structured WhatsApp inquiry for your
+                review before sending.
               </p>
             </div>
+
+            {values.selectedPackage && (
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#00C8FF]/40 bg-[#05070D]/80 px-4 py-2.5 text-xs">
+                <span className="text-[#C8CED8]">
+                  Selected Package:{' '}
+                  <strong className="text-white">{values.selectedPackage}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleChange('selectedPackage', '')}
+                  className="text-[#00C8FF] hover:text-white whitespace-nowrap"
+                >
+                  Clear
+                </button>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {/* Full Name */}
@@ -326,6 +355,26 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 )}
               </div>
 
+              {/* Country */}
+              <div className="space-y-1.5">
+                <label htmlFor="country" className="block text-sm font-medium text-white">
+                  Country
+                </label>
+                <select
+                  id="country"
+                  name="country"
+                  value={values.country || COUNTRY_OPTIONS[0]}
+                  onChange={(e) => handleChange('country', e.target.value)}
+                  className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#05070D] px-3.5 py-2.5 text-sm text-white focus:border-[#00C8FF] focus:outline-none"
+                >
+                  {COUNTRY_OPTIONS.map((country) => (
+                    <option key={country} value={country} className="bg-[#05070D] text-white">
+                      {country}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               {/* Business Name */}
               <div className="space-y-1.5">
                 <label
@@ -345,8 +394,25 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                 />
               </div>
 
-              {/* Service Required */}
+              {/* Estimated Budget */}
               <div className="space-y-1.5">
+                <label htmlFor="budget" className="block text-sm font-medium text-white">
+                  Estimated Budget{' '}
+                  <span className="text-xs text-[#C8CED8]/60">(Optional)</span>
+                </label>
+                <input
+                  id="budget"
+                  name="budget"
+                  type="text"
+                  value={values.budget}
+                  onChange={(e) => handleChange('budget', e.target.value)}
+                  placeholder="e.g. $199 or PKR 35,000"
+                  className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#05070D] px-3.5 py-2.5 text-sm text-white placeholder:text-[#C8CED8]/45 focus:border-[#00C8FF] focus:outline-none"
+                />
+              </div>
+
+              {/* Service Required */}
+              <div className="space-y-1.5 sm:col-span-2">
                 <label htmlFor="service" className="block text-sm font-medium text-white">
                   Service Required <span className="text-[#00C8FF]">*</span>
                 </label>
@@ -375,23 +441,6 @@ export function ContactPage({ preselectedService }: ContactPageProps) {
                     <span>{errors.service}</span>
                   </p>
                 )}
-              </div>
-
-              {/* Estimated Budget */}
-              <div className="space-y-1.5">
-                <label htmlFor="budget" className="block text-sm font-medium text-white">
-                  Estimated Budget{' '}
-                  <span className="text-xs text-[#C8CED8]/60">(Optional)</span>
-                </label>
-                <input
-                  id="budget"
-                  name="budget"
-                  type="text"
-                  value={values.budget}
-                  onChange={(e) => handleChange('budget', e.target.value)}
-                  placeholder="e.g. $500 or PKR 75,000"
-                  className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#05070D] px-3.5 py-2.5 text-sm text-white placeholder:text-[#C8CED8]/45 focus:border-[#00C8FF] focus:outline-none"
-                />
               </div>
             </div>
 

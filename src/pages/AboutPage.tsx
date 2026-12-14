@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Compass, Target } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, Globe, Target } from 'lucide-react';
 import { AGENCY_INFO, CORE_VALUES, TEAM_MEMBERS } from '../config/agencyConfig';
 import type { AppRoute } from '../utils/portfolioFilter';
 
@@ -27,6 +27,15 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             and quality. Our goal is to help businesses establish and strengthen their digital
             presence through modern technology and professional services.
           </p>
+
+          <div className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#071426]/65 p-4 text-sm text-[#C8CED8]">
+            <Globe className="mt-0.5 h-5 w-5 shrink-0 text-[#00C8FF]" aria-hidden="true" />
+            <div>
+              <span className="font-semibold text-white">Remote Collaboration Worldwide:</span>{' '}
+              Based in Pakistan with online project delivery for clients across{' '}
+              {AGENCY_INFO.internationalRegions.join(', ')}.
+            </div>
+          </div>
         </div>
 
         <div className="lg:col-span-5">
@@ -123,6 +132,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                     <img
                       src={member.photoUrl}
                       alt={member.name}
+                      loading="lazy"
                       referrerPolicy="no-referrer"
                       className="h-16 w-16 rounded-2xl object-cover border border-white/15"
                     />
@@ -176,7 +186,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </h2>
           <p className="text-sm text-[#C8CED8]">
             Share your goals and collaborate directly with our developer, QA, and client
-            relations specialists.
+            relations specialists online.
           </p>
         </div>
         <button

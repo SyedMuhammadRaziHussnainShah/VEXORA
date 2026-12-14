@@ -8,11 +8,11 @@
 
 ## Pages Included
 
-1. **Home (`/`)** — Hero showcase, 6-service overview, Why Choose Us features, Featured Concept Portfolio, Call to Action, and Footer.
-2. **About Us (`/about`)** — Agency introduction, official promotional banner showcase, Mission & Vision, 4 Core Values, and the 3-member team (`Syed Razi Hussnain Shah`, `Arman`, `Umar Islam`).
-3. **Services (`/services`)** — Detailed breakdown of all 6 services with direct **Get a Quote** buttons that pre-select the service on the Contact page.
-4. **Portfolio (`/portfolio`)** — Category filter tabs (`All Projects`, `Websites`, `Branding`, `Graphic Design`, `Other Digital Solutions`), concept project previews, and `"New Projects Coming Soon"` handling.
-5. **Contact Us (`/contact`)** — Remote agency contact info, working hours, direct Email / Call / WhatsApp buttons, and a validated project inquiry form that prepares a structured WhatsApp message for visitor review before sending.
+1. **Home (`/`)** — Cinematic workspace hero, agency introduction, 6 core services, Why Choose VEXORA DIGITAL, featured portfolio projects (including NOIRÉ CONSTRUCTION), 4-step working process, dual-market pricing preview, inquiry CTA, and footer.
+2. **About Us (`/about`)** — Agency introduction, official promotional banner showcase, remote international collaboration, Mission & Vision, 4 Core Values, and the 3-member team (`Syed Razi Hussnain Shah`, `Arman`, `Umar Islam`).
+3. **Services (`/services`)** — Detailed breakdown of all 6 services (deliverables + business benefits), direct **Get a Quote** buttons that pre-select the service on Contact, and the full **Pakistan (PKR) / International (USD)** pricing section.
+4. **Portfolio (`/portfolio`)** — Category filter tabs (`All Projects`, `Websites`, `Branding`, `Graphic Design`, `Other Digital Solutions`), featured **NOIRÉ CONSTRUCTION** live demo (`https://noireconstruction.razi85512.workers.dev/`), concept project previews, and `"New Projects Coming Soon"` handling.
+5. **Contact Us (`/contact`)** — Remote agency contact info, working hours, direct Email / Call / WhatsApp buttons, and a validated project inquiry form (including Country, Budget, and pre-selected Package/Service) that prepares a structured WhatsApp message for visitor review before sending.
 
 ---
 
@@ -22,6 +22,7 @@ All editable business data lives in **`src/config/agencyConfig.ts`**:
 
 - **Business Email, Phone & WhatsApp**: Edit `AGENCY_INFO.email`, `AGENCY_INFO.phoneDisplay`, `AGENCY_INFO.phoneHref`, `AGENCY_INFO.whatsappDisplay`, `AGENCY_INFO.whatsappDigits`, and `AGENCY_INFO.whatsappUrl`.
 - **Working Hours**: Edit `AGENCY_INFO.workingHours` (`weekdays`, `sunday`, `timezone`).
+- **Pricing Packages**: Edit `PRICING_PACKAGES` (`pkrPrice`, `usdPrice`, `features`, `isPopular`) and `PRICING_DISCLOSURES`.
 - **Social Media Links**: Edit `SOCIAL_LINKS` (`TikTok`, `Instagram`, `Facebook`, `LinkedIn`, `WhatsApp`).
 - **Team Member Photos & Details**: Edit `TEAM_MEMBERS` (add `photoUrl` when profile photos are ready).
 - **Portfolio Projects**: Edit `PORTFOLIO_PROJECTS` to add live client projects, images (`imageUrl`), and live links (`projectUrl`). Set `isConcept: false` for real commercial work.

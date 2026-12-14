@@ -2,8 +2,8 @@
  * VEXORA DIGITAL — Central Editable Agency Configuration
  * ---------------------------------------------------------------------------
  * Update business contact details, working hours, social media URLs, team
- * profiles, services, and portfolio projects in this single file before
- * publishing to Netlify or Cloudflare Pages.
+ * profiles, services, pricing packages, and portfolio projects in this single
+ * file before publishing to Netlify or Cloudflare Pages.
  */
 
 export type ServiceId =
@@ -21,6 +21,8 @@ export type PortfolioCategory =
   | 'Graphic Design'
   | 'Other Digital Solutions';
 
+export type PricingMarket = 'pakistan' | 'international';
+
 export interface ServiceItem {
   id: ServiceId;
   index: string;
@@ -29,6 +31,7 @@ export interface ServiceItem {
   shortDescription: string;
   detailedDescription: string;
   features: string[];
+  benefits: string[];
   deliverableSummary: string;
   visualVariant:
     | 'web'
@@ -53,12 +56,26 @@ export interface PortfolioProject {
   id: string;
   name: string;
   category: Exclude<PortfolioCategory, 'All Projects'>;
+  displayCategory?: string;
   isConcept: boolean;
+  conceptLabel?: string;
   description: string;
   imageUrl?: string;
   projectUrl: string;
+  ctaLabel?: string;
   deliverables: string[];
   visualVariant: 'web' | 'branding' | 'graphic' | 'custom';
+}
+
+export interface PricingPackage {
+  id: string;
+  name: string;
+  pkrPrice: string;
+  usdPrice: string;
+  summary: string;
+  features: string[];
+  recommendedService: string;
+  isPopular?: boolean;
 }
 
 export const AGENCY_INFO = {
@@ -68,10 +85,12 @@ export const AGENCY_INFO = {
   businessType: 'Digital Solutions Agency',
   businessModel: 'Remote-Based Digital Agency',
   serviceAvailability: 'Pakistan — Serving Clients Online / Remotely',
+  internationalRegions: ['Pakistan', 'USA', 'UK', 'UAE', 'Canada', 'Australia'],
   description:
     'VEXORA DIGITAL is a remote-based digital solutions agency focused on helping businesses establish, strengthen, and grow their digital presence through creative design, modern technology, and professional digital services.',
   logoPath: '/assets/aistudio/Logo_ac5265d1.PNG',
   bannerPath: '/assets/aistudio/Banner_61f9aa6f.PNG',
+  heroWorkspaceImage: '/src/assets/images/hero_digital_workspace_1797255301677.jpg',
   email: 'digitalvexora09@gmail.com',
   emailHref: 'mailto:digitalvexora09@gmail.com',
   whatsappDisplay: '+92 320 0020928',
@@ -139,6 +158,33 @@ export const WHY_CHOOSE_FEATURES = [
     title: 'Reliable Communication',
     description:
       'We value transparency, clear communication, and professional client relationships.',
+  },
+] as const;
+
+export const WORKING_PROCESS = [
+  {
+    step: '01',
+    title: 'Discovery & Requirements',
+    description:
+      'We listen to your goals, target audience, and technical needs to define a clear scope and timeline.',
+  },
+  {
+    step: '02',
+    title: 'UI/UX & Brand Direction',
+    description:
+      'We structure clean layouts, visual hierarchy, and brand assets tailored to your industry.',
+  },
+  {
+    step: '03',
+    title: 'Development & QA Testing',
+    description:
+      'We engineer responsive pages and perform dedicated QA testing across desktop and mobile viewports.',
+  },
+  {
+    step: '04',
+    title: 'Deployment & Handover',
+    description:
+      'We configure domains, SSL, and hosting workflows so your launch runs smoothly from day one.',
   },
 ] as const;
 
@@ -230,6 +276,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Website Redesign',
       'Custom Website Development',
     ],
+    benefits: [
+      'Builds immediate credibility with local and international visitors',
+      'Clean responsive behavior across mobile, tablet, and desktop screens',
+      'Structured navigation and inquiry flows designed to convert visitors',
+    ],
     deliverableSummary: 'Multi-device responsive build with clean semantic code',
     visualVariant: 'web',
   },
@@ -249,6 +300,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Promotional Banners',
       'Marketing Materials',
     ],
+    benefits: [
+      'Consistent visual identity across websites, social channels, and print',
+      'Memorable brand positioning that stands apart from generic templates',
+      'Print-ready and web-ready asset formats for ongoing campaigns',
+    ],
     deliverableSummary: 'Complete brand kit and high-resolution digital assets',
     visualVariant: 'branding',
   },
@@ -266,6 +322,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Social Media Marketing',
       'Digital Content Strategy',
       'Online Brand Presence',
+    ],
+    benefits: [
+      'Stronger organic search visibility through clean technical structure',
+      'Clearer brand messaging aligned with target customer intent',
+      'Coordinated social presence supporting ongoing lead generation',
     ],
     deliverableSummary: 'On-page SEO structure and targeted digital campaign plan',
     visualVariant: 'marketing',
@@ -285,6 +346,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Website Deployment',
       'SSL / HTTPS Setup',
     ],
+    benefits: [
+      'Eliminates technical friction when taking a new website live',
+      'Encrypted HTTPS access for visitor trust and browser security',
+      'Clean DNS and deployment workflows for fast updates',
+    ],
     deliverableSummary: 'Live production domain with HTTPS and DNS configuration',
     visualVariant: 'hosting',
   },
@@ -302,6 +368,11 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Product Display',
       'Shopping Cart Integration',
       'E-Commerce Website Design',
+    ],
+    benefits: [
+      'Showcases products clearly with structured categories and mobile usability',
+      'Reduces checkout friction for customers browsing on phones',
+      'Scalable storefront layout ready for expanding product lines',
     ],
     deliverableSummary: 'Conversion-ready storefront with organized product views',
     visualVariant: 'ecommerce',
@@ -321,10 +392,96 @@ export const SERVICES_LIST: ServiceItem[] = [
       'Interactive Web Experiences',
       'Custom Project Development',
     ],
+    benefits: [
+      'Built directly around your workflow instead of rigid off-the-shelf limits',
+      'Interactive tools and calculators that serve your specific audience',
+      'Direct collaboration from requirements scoping through QA testing',
+    ],
     deliverableSummary: 'Bespoke scope aligned to your workflow and goals',
     visualVariant: 'custom',
   },
 ];
+
+export const PRICING_PACKAGES: PricingPackage[] = [
+  {
+    id: 'basic-website',
+    name: 'Basic Website',
+    pkrPrice: 'PKR 15,000',
+    usdPrice: '$99',
+    summary: 'Clean single-page or starter online presence for new ventures and personal brands.',
+    features: [
+      'Responsive modern layout',
+      'Essential brand & service sections',
+      'WhatsApp & contact integration',
+      'Basic on-page SEO metadata',
+    ],
+    recommendedService: 'Website Design & Development',
+  },
+  {
+    id: 'business-website',
+    name: 'Business Website',
+    pkrPrice: 'PKR 25,000',
+    usdPrice: '$149',
+    summary: 'Multi-section corporate website built to present services clearly and capture inquiries.',
+    features: [
+      'Multi-page architecture',
+      'Mobile & desktop QA verification',
+      'Structured inquiry form',
+      'Social media & contact links',
+    ],
+    recommendedService: 'Website Design & Development',
+  },
+  {
+    id: 'premium-business',
+    name: 'Premium Business',
+    pkrPrice: 'PKR 35,000',
+    usdPrice: '$199',
+    summary: 'Our flagship agency package for growing businesses seeking international polish.',
+    features: [
+      'Custom UI/UX & luxury visual polish',
+      'Full multi-page architecture & portfolio',
+      'Complete SEO & Open Graph setup',
+      'Priority QA testing across viewports',
+    ],
+    recommendedService: 'Website Design & Development',
+    isPopular: true,
+  },
+  {
+    id: 'ecommerce-website',
+    name: 'E-Commerce Website',
+    pkrPrice: 'PKR 50,000',
+    usdPrice: '$299',
+    summary: 'Structured online store designed to showcase products and streamline customer orders.',
+    features: [
+      'Product catalog & category filtering',
+      'Shopping cart experience',
+      'Mobile-first product pages',
+      'Order inquiry or store setup',
+    ],
+    recommendedService: 'E-Commerce Solutions',
+  },
+  {
+    id: 'custom-solution',
+    name: 'Custom Solution',
+    pkrPrice: 'PKR 80,000+',
+    usdPrice: '$499+',
+    summary: 'Tailored web applications, interactive workflows, and specialized digital builds.',
+    features: [
+      'Bespoke architecture & features',
+      'Business-specific digital tools',
+      'Dedicated technical scoping',
+      'End-to-end QA & deployment guidance',
+    ],
+    recommendedService: 'Custom Digital Solutions',
+  },
+];
+
+export const PRICING_DISCLOSURES = [
+  'All listed prices are starting rates.',
+  'Final quotations depend on specific project requirements and scope.',
+  'Domain registration and web hosting are not included unless agreed separately.',
+  'Custom integrations or specialized features may incur additional cost.',
+] as const;
 
 export const CONTACT_SERVICE_OPTIONS = [
   'Website Design & Development',
@@ -333,6 +490,16 @@ export const CONTACT_SERVICE_OPTIONS = [
   'Domain & Hosting Setup',
   'E-Commerce Solutions',
   'Custom Digital Solutions',
+  'Other',
+] as const;
+
+export const COUNTRY_OPTIONS = [
+  'Pakistan',
+  'United States (USA)',
+  'United Kingdom (UK)',
+  'United Arab Emirates (UAE)',
+  'Canada',
+  'Australia',
   'Other',
 ] as const;
 
@@ -347,17 +514,36 @@ export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
 /**
  * Editable Portfolio Projects
  * Replace or append items below with live client project links & images as they
- * are completed. Demonstration items are explicitly marked `isConcept: true`.
+ * are completed. Concept / demonstration items are explicitly marked `isConcept: true`.
  */
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'noire-construction',
+    name: 'NOIRÉ CONSTRUCTION',
+    category: 'Websites',
+    displayCategory: 'Website Design & Development',
+    isConcept: true,
+    conceptLabel: 'Concept / Demo Project',
+    description:
+      'A premium luxury construction company website concept featuring a sophisticated black and gold design, responsive layouts, professional service pages and architectural project showcases.',
+    imageUrl: '/src/assets/images/noire_construction_preview_1797255302333.jpg',
+    projectUrl: 'https://noireconstruction.razi85512.workers.dev/',
+    ctaLabel: 'View Live Demo',
+    deliverables: ['Luxury Black & Gold UI', 'Responsive Layouts', 'Architectural Showcases'],
+    visualVariant: 'web',
+  },
   {
     id: 'concept-corporate-web',
     name: 'Corporate Web Architecture Showcase',
     category: 'Websites',
+    displayCategory: 'Website Design & Development',
     isConcept: true,
+    conceptLabel: 'Concept Project',
     description:
       'A responsive multi-page corporate website concept featuring structured service navigation, balanced typography, and mobile-first inquiry workflows.',
+    imageUrl: '/src/assets/images/concept_web_architecture_1797255302107.jpg',
     projectUrl: '',
+    ctaLabel: 'View Project',
     deliverables: ['Responsive UI', 'Multi-Page Structure', 'SEO Metadata'],
     visualVariant: 'web',
   },
@@ -365,10 +551,14 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'concept-brand-identity',
     name: 'Modern Brand Identity & Visual Kit',
     category: 'Branding',
+    displayCategory: 'Branding & Graphic Design',
     isConcept: true,
+    conceptLabel: 'Concept Project',
     description:
       'A cohesive visual identity demonstration showcasing logo guidelines, color hierarchy, and digital stationery built for clarity across screens.',
+    imageUrl: '/src/assets/images/concept_brand_identity_1797255304680.jpg',
     projectUrl: '',
+    ctaLabel: 'View Project',
     deliverables: ['Logo System', 'Color Palette', 'Brand Guidelines'],
     visualVariant: 'branding',
   },
@@ -376,10 +566,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'concept-campaign-graphics',
     name: 'Digital Launch Campaign Graphics',
     category: 'Graphic Design',
+    displayCategory: 'Graphic Design',
     isConcept: true,
+    conceptLabel: 'Concept Project',
     description:
       'Promotional banner and social campaign visual set designed to communicate core service offerings cleanly without visual clutter.',
     projectUrl: '',
+    ctaLabel: 'View Project',
     deliverables: ['Promotional Banners', 'Social Creatives', 'Launch Kit'],
     visualVariant: 'graphic',
   },

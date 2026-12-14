@@ -5,7 +5,9 @@ export interface ContactFormValues {
   email: string;
   phone: string;
   businessName: string;
+  country?: string;
   service: string;
+  selectedPackage?: string;
   budget: string;
   projectDetails: string;
 }
@@ -51,9 +53,11 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
 
 export function formatWhatsAppInquiryMessage(values: ContactFormValues): string {
   const business = values.businessName.trim() || 'Not specified';
+  const country = values.country?.trim() || 'Not specified';
+  const pkg = values.selectedPackage?.trim();
   const budget = values.budget.trim() || 'Not specified';
 
-  return [
+  const lines = [
     'Hello VEXORA DIGITAL!',
     '',
     'I would like to discuss a project.',
@@ -62,12 +66,22 @@ export function formatWhatsAppInquiryMessage(values: ContactFormValues): string 
     `Email: ${values.email.trim()}`,
     `Phone: ${values.phone.trim()}`,
     `Business: ${business}`,
+    `Country: ${country}`,
     `Service: ${values.service.trim()}`,
+  ];
+
+  if (pkg) {
+    lines.push(`Package: ${pkg}`);
+  }
+
+  lines.push(
     `Budget: ${budget}`,
     `Project Details: ${values.projectDetails.trim()}`,
     '',
     'Please contact me regarding the next steps.',
-  ].join('\n');
+  );
+
+  return lines.join('\n');
 }
 
 export function buildWhatsAppInquiryUrl(

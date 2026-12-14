@@ -7,6 +7,7 @@ import {
   type PortfolioProject,
 } from '../config/agencyConfig';
 import { ArchitecturalPreview } from '../components/ServiceVisual';
+import { ResilientImage } from '../components/ResilientImage';
 import { filterPortfolioProjects, type AppRoute } from '../utils/portfolioFilter';
 
 interface PortfolioPageProps {
@@ -18,6 +19,13 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
   const [selectedConcept, setSelectedConcept] = useState<PortfolioProject | null>(null);
 
   const visibleProjects = filterPortfolioProjects(PORTFOLIO_PROJECTS, activeCategory);
+  const featuredLiveDemo =
+    activeCategory === 'All Projects' || activeCategory === 'Websites'
+      ? visibleProjects.find((p) => p.id === 'noire-construction')
+      : undefined;
+  const gridProjects = featuredLiveDemo
+    ? visibleProjects.filter((p) => p.id !== featuredLiveDemo.id)
+    : visibleProjects;
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 space-y-12">
@@ -32,8 +40,8 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
           Our Portfolio
         </h1>
         <p className="text-base leading-relaxed text-[#C8CED8] sm:text-lg">
-          Explore selected projects that demonstrate our creativity, design approach, and
-          technical capabilities.
+          Explore selected projects and live concept demonstrations that reflect our visual
+          standards, responsive architecture, and technical capabilities.
         </p>
       </header>
 
@@ -64,6 +72,81 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
         })}
       </div>
 
+      {/* Featured NOIRÉ CONSTRUCTION Live Demo Showcase */}
+      {featuredLiveDemo && (
+        <article className="overflow-hidden rounded-2xl border border-[#087BFF]/45 bg-gradient-to-br from-[#071426] via-[#05070D] to-[#071426] p-6 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/15 bg-[#05070D]">
+                <ResilientImage
+                  src={featuredLiveDemo.imageUrl || ''}
+                  alt="NOIRÉ CONSTRUCTION luxury black and gold website concept preview"
+                  fallbackTitle={featuredLiveDemo.name}
+                  loading="eager"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 space-y-5">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#C8CED8]/85">
+                <span>{featuredLiveDemo.displayCategory || featuredLiveDemo.category}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-[#00C8FF]">
+                  {featuredLiveDemo.conceptLabel || 'Concept / Demo Project'}
+                </span>
+              </div>
+
+              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                {featuredLiveDemo.name}
+              </h2>
+
+              <p className="text-base leading-relaxed text-[#C8CED8]">
+                {featuredLiveDemo.description}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#C8CED8]/75">
+                {featuredLiveDemo.deliverables.map((item, idx) => (
+                  <React.Fragment key={item}>
+                    {idx > 0 && <span aria-hidden="true">·</span>}
+                    <span>{item}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+
+              <p className="text-xs text-[#C8CED8]/70">
+                VEXORA DIGITAL Concept / Demo Showcase — built to demonstrate luxury brand
+                presentation and architectural web design.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href={featuredLiveDemo.projectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#087BFF] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#00C8FF] hover:text-[#05070D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]"
+                >
+                  <span>{featuredLiveDemo.ctaLabel || 'View Live Demo'}</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigate('/contact', {
+                      preselectedService: 'Website Design & Development',
+                    })
+                  }
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-white/20 bg-[#05070D]/80 px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:border-[#00C8FF] hover:text-[#00C8FF]"
+                >
+                  <span>Request Similar Website</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+
       {/* Portfolio Grid or Coming Soon State */}
       {visibleProjects.length === 0 ? (
         <div className="rounded-2xl border border-white/10 bg-[#071426]/60 p-10 text-center space-y-4">
@@ -86,84 +169,88 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
-            <article
-              key={project.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#071426]/65 p-5 transition-colors hover:border-[#087BFF]/60"
-            >
-              <div>
-                {project.imageUrl ? (
-                  <div className="aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#05070D]">
-                    <img
-                      src={project.imageUrl}
-                      alt={project.name}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
+        gridProjects.length > 0 && (
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {gridProjects.map((project) => (
+              <article
+                key={project.id}
+                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#071426]/65 p-5 transition-colors hover:border-[#087BFF]/60"
+              >
+                <div>
+                  {project.imageUrl ? (
+                    <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-[#05070D]">
+                      <ResilientImage
+                        src={project.imageUrl}
+                        alt={project.name}
+                        fallbackTitle={project.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <ArchitecturalPreview
+                      variant={project.visualVariant}
+                      label={`${project.name} preview`}
                     />
-                  </div>
-                ) : (
-                  <ArchitecturalPreview
-                    variant={project.visualVariant}
-                    label={`${project.name} preview`}
-                  />
-                )}
+                  )}
 
-                <div className="mt-5 space-y-2.5">
-                  <div className="flex items-center gap-2 text-xs text-[#C8CED8]/80">
-                    <span>{project.category}</span>
-                    {project.isConcept && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="text-[#00C8FF]">Concept Project</span>
-                      </>
-                    )}
-                  </div>
+                  <div className="mt-5 space-y-2.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#C8CED8]/80">
+                      <span>{project.displayCategory || project.category}</span>
+                      {project.isConcept && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span className="text-[#00C8FF]">
+                            {project.conceptLabel || 'Concept Project'}
+                          </span>
+                        </>
+                      )}
+                    </div>
 
-                  <h2 className="font-display text-xl font-bold text-white">
-                    {project.name}
-                  </h2>
+                    <h2 className="font-display text-xl font-bold text-white">
+                      {project.name}
+                    </h2>
 
-                  <p className="text-sm leading-relaxed text-[#C8CED8]/90">
-                    {project.description}
-                  </p>
+                    <p className="text-sm leading-relaxed text-[#C8CED8]/90">
+                      {project.description}
+                    </p>
 
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-[#C8CED8]/70">
-                    {project.deliverables.map((item, idx) => (
-                      <React.Fragment key={item}>
-                        {idx > 0 && <span aria-hidden="true">·</span>}
-                        <span>{item}</span>
-                      </React.Fragment>
-                    ))}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-[#C8CED8]/70">
+                      {project.deliverables.map((item, idx) => (
+                        <React.Fragment key={item}>
+                          {idx > 0 && <span aria-hidden="true">·</span>}
+                          <span>{item}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-6 border-t border-white/10 pt-4">
-                {project.projectUrl ? (
-                  <a
-                    href={project.projectUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#00C8FF] hover:text-white"
-                  >
-                    <span>View Project</span>
-                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setSelectedConcept(project)}
-                    className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#00C8FF] hover:text-white"
-                  >
-                    <span>View Project</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="mt-6 border-t border-white/10 pt-4">
+                  {project.projectUrl ? (
+                    <a
+                      href={project.projectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#00C8FF] hover:text-white"
+                    >
+                      <span>{project.ctaLabel || 'View Live Demo'}</span>
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedConcept(project)}
+                      className="inline-flex min-h-[40px] items-center gap-2 text-sm font-semibold text-[#00C8FF] hover:text-white"
+                    >
+                      <span>{project.ctaLabel || 'View Project'}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )
       )}
 
       {/* Honest Upcoming Work Banner */}
@@ -173,8 +260,8 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
             New Projects Coming Soon
           </h3>
           <p className="text-sm text-[#C8CED8]/85">
-            Items currently labeled Concept Project are internal capability demonstrations,
-            never fabricated client claims.
+            Demonstrations labeled Concept Project or Concept / Demo Project showcase our
+            design and engineering standards honestly without fabricated client testimonials.
           </p>
         </div>
         <button
@@ -199,9 +286,11 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs text-[#C8CED8]/80">
-                  <span>{selectedConcept.category}</span>
+                  <span>{selectedConcept.displayCategory || selectedConcept.category}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#00C8FF]">Concept Project</span>
+                  <span className="text-[#00C8FF]">
+                    {selectedConcept.conceptLabel || 'Concept Project'}
+                  </span>
                 </div>
                 <h2
                   id="concept-modal-title"
@@ -220,10 +309,21 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
               </button>
             </div>
 
-            <ArchitecturalPreview
-              variant={selectedConcept.visualVariant}
-              label={`${selectedConcept.name} detailed preview`}
-            />
+            {selectedConcept.imageUrl ? (
+              <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/10 bg-[#05070D]">
+                <ResilientImage
+                  src={selectedConcept.imageUrl}
+                  alt={selectedConcept.name}
+                  fallbackTitle={selectedConcept.name}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ) : (
+              <ArchitecturalPreview
+                variant={selectedConcept.visualVariant}
+                label={`${selectedConcept.name} detailed preview`}
+              />
+            )}
 
             <p className="text-sm leading-relaxed text-[#C8CED8]">
               {selectedConcept.description}

@@ -21,15 +21,30 @@ export default function App() {
   });
 
   const [preselectedService, setPreselectedService] = useState<string | null>(null);
+  const [preselectedPackage, setPreselectedPackage] = useState<string | null>(null);
+  const [preselectedCountry, setPreselectedCountry] = useState<string | null>(null);
   const [focusServiceId, setFocusServiceId] = useState<string | null>(null);
 
   const navigate = useCallback(
     (
       route: AppRoute,
-      options?: { preselectedService?: string; focusServiceId?: string },
+      options?: {
+        preselectedService?: string;
+        preselectedPackage?: string;
+        preselectedCountry?: string;
+        focusServiceId?: string;
+      },
     ) => {
       if (options?.preselectedService) {
         setPreselectedService(options.preselectedService);
+      }
+      if (options?.preselectedPackage !== undefined) {
+        setPreselectedPackage(options.preselectedPackage);
+      } else if (route === '/contact' && !options?.preselectedService) {
+        setPreselectedPackage(null);
+      }
+      if (options?.preselectedCountry) {
+        setPreselectedCountry(options.preselectedCountry);
       }
       if (options?.focusServiceId) {
         setFocusServiceId(options.focusServiceId);
@@ -95,7 +110,11 @@ export default function App() {
           )}
           {currentRoute === '/portfolio' && <PortfolioPage onNavigate={navigate} />}
           {currentRoute === '/contact' && (
-            <ContactPage preselectedService={preselectedService} />
+            <ContactPage
+              preselectedService={preselectedService}
+              preselectedPackage={preselectedPackage}
+              preselectedCountry={preselectedCountry}
+            />
           )}
         </div>
       </main>
