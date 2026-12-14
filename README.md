@@ -39,15 +39,15 @@ Official brand assets are preserved untouched in `public/assets/aistudio/`:
 2. In Netlify, create a new site from Git:
    - **Build command:** `npm run build`
    - **Publish directory:** `dist`
-3. `netlify.toml` and `public/_redirects` are already included so clean page URLs (`/about`, `/services`, `/portfolio`, `/contact`) route cleanly to `index.html`.
+3. `netlify.toml` is already included so clean page URLs (`/about`, `/services`, `/portfolio`, `/contact`) route cleanly to `index.html`.
 
 ---
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare Workers
 
-1. Connect your Git repository in the **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
+1. Connect your Git repository in the **Cloudflare Dashboard → Workers & Pages → Create → Workers**.
 2. Configure build settings:
-   - **Framework preset:** `Vite`
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-3. `public/_redirects` (`/* /index.html 200`) is automatically copied into `dist/` during the build for clean SPA routing.
+   - **Deploy command:** `npx wrangler deploy`
+   - **Root directory:** `/`
+3. `wrangler.toml` configures Cloudflare Workers Static Assets (`directory = "./dist"` and `not_found_handling = "single-page-application"`) so all routes resolve cleanly without a `_redirects` file. If your existing Cloudflare Worker uses a different name in the dashboard, update `name` in `wrangler.toml` to match it.
