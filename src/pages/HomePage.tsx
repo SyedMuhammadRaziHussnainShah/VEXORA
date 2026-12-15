@@ -162,7 +162,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h2>
               <p className="text-base leading-relaxed text-[#C8CED8]">
                 {AGENCY_INFO.description} Operating remotely from Pakistan, our dedicated
-                three-member team partners smoothly with clients across{' '}
+                four-member team partners smoothly with clients across{' '}
                 {AGENCY_INFO.internationalRegions.join(', ')}—combining responsive engineering,
                 structured QA testing, and clear communication from initial brief to launch.
               </p>
@@ -273,7 +273,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Why Choose VEXORA DIGITAL
               </h2>
               <p className="text-base text-[#C8CED8]">
-                A focused three-member team committed to clarity, modern engineering, and
+                A focused four-member team committed to clarity, modern engineering, and
                 dependable execution.
               </p>
             </div>

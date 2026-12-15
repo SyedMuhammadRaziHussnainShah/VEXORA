@@ -1,7 +1,35 @@
 import React from 'react';
-import { ArrowRight, CheckCircle2, Compass, Globe, Target } from 'lucide-react';
-import { AGENCY_INFO, CORE_VALUES, TEAM_MEMBERS } from '../config/agencyConfig';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Code2,
+  Compass,
+  Globe,
+  Handshake,
+  PhoneCall,
+  ShieldCheck,
+  Target,
+} from 'lucide-react';
+import {
+  AGENCY_INFO,
+  CORE_VALUES,
+  TEAM_MEMBERS,
+  type TeamMember,
+} from '../config/agencyConfig';
 import type { AppRoute } from '../utils/portfolioFilter';
+
+function TeamRoleIcon({ iconKey }: { iconKey: TeamMember['iconKey'] }) {
+  switch (iconKey) {
+    case 'developer':
+      return <Code2 className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
+    case 'qa':
+      return <ShieldCheck className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
+    case 'relations':
+      return <Handshake className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
+    case 'outreach':
+      return <PhoneCall className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
+  }
+}
 
 interface AboutPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -108,40 +136,43 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Our Three-Member Team */}
+      {/* Our Four-Member Team */}
       <section className="space-y-8">
         <div className="max-w-2xl space-y-3">
+          <p className="text-xs font-semibold tracking-[0.2em] text-[#00C8FF]">
+            LEADERSHIP &amp; SPECIALISTS
+          </p>
           <h2 className="font-display text-3xl font-bold tracking-tight text-white">
             Meet The Team Behind VEXORA DIGITAL
           </h2>
           <p className="text-base leading-relaxed text-[#C8CED8]">
-            A dedicated three-member team combining technical development, quality assurance,
-            and professional client management.
+            A dedicated four-member team combining web development, quality assurance,
+            client relations, and direct sales outreach.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {TEAM_MEMBERS.map((member) => (
             <article
               key={member.id}
-              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#071426]/65 p-7 space-y-6"
+              className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#071426]/65 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#087BFF]/60 hover:bg-[#071426]"
             >
               <div className="space-y-5">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   {member.photoUrl ? (
                     <img
                       src={member.photoUrl}
                       alt={member.name}
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className="h-16 w-16 rounded-2xl object-cover border border-white/15"
+                      className="h-14 w-14 rounded-xl object-cover border border-white/15"
                     />
                   ) : (
                     <div
-                      className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#087BFF]/40 bg-gradient-to-br from-[#087BFF]/25 to-[#05070D] font-display text-xl font-bold text-white"
+                      className="flex h-14 w-14 items-center justify-center rounded-xl border border-[#087BFF]/40 bg-gradient-to-br from-[#087BFF]/20 to-[#05070D] transition-colors group-hover:border-[#00C8FF]/60"
                       aria-hidden="true"
                     >
-                      {member.initials}
+                      <TeamRoleIcon iconKey={member.iconKey} />
                     </div>
                   )}
                   <span className="font-mono text-xs text-[#C8CED8]/60 tabular-nums">
@@ -149,22 +180,24 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   </span>
                 </div>
 
-                <div className="space-y-1">
-                  <h3 className="font-display text-xl font-bold text-white">
+                <div className="space-y-1.5 min-h-[64px]">
+                  <h3 className="font-display text-lg font-bold text-white leading-snug">
                     {member.name}
                   </h3>
-                  <p className="text-sm font-medium text-[#00C8FF]">{member.position}</p>
+                  <p className="text-xs font-medium leading-relaxed text-[#00C8FF]">
+                    {member.position}
+                  </p>
                 </div>
 
                 <div className="space-y-2.5 border-t border-white/10 pt-4">
                   <div className="text-xs font-semibold text-[#C8CED8]/80">
                     Responsibilities
                   </div>
-                  <ul className="space-y-2 text-sm text-[#C8CED8]">
+                  <ul className="space-y-2 text-xs leading-relaxed text-[#C8CED8]">
                     {member.responsibilities.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
+                      <li key={item} className="flex items-start gap-2">
                         <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#087BFF]"
+                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087BFF]"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -185,8 +218,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Ready to Work Directly With Our Team?
           </h2>
           <p className="text-sm text-[#C8CED8]">
-            Share your goals and collaborate directly with our developer, QA, and client
-            relations specialists online.
+            Share your goals and collaborate directly with our developer, QA, client
+            relations, and outreach specialists online.
           </p>
         </div>
         <button

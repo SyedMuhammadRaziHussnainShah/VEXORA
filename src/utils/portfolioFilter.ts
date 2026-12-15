@@ -22,7 +22,7 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
     label: 'About Us',
     title: 'About Us | VEXORA DIGITAL',
     description:
-      'Learn about VEXORA DIGITAL, our mission, vision, core values, and the dedicated three-member team delivering remote digital solutions.',
+      'Learn about VEXORA DIGITAL, our mission, vision, core values, and the dedicated four-member team delivering remote digital solutions.',
   },
   '/services': {
     route: '/services',

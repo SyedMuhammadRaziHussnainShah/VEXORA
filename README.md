@@ -9,7 +9,7 @@
 ## Pages Included
 
 1. **Home (`/`)** — Cinematic workspace hero, agency introduction, 6 core services, Why Choose VEXORA DIGITAL, featured portfolio projects (including NOIRÉ CONSTRUCTION), 4-step working process, dual-market pricing preview, inquiry CTA, and footer.
-2. **About Us (`/about`)** — Agency introduction, official promotional banner showcase, remote international collaboration, Mission & Vision, 4 Core Values, and the 3-member team (`Syed Razi Hussnain Shah`, `Arman`, `Umar Islam`).
+2. **About Us (`/about`)** — Agency introduction, official promotional banner showcase, remote international collaboration, Mission & Vision, 4 Core Values, and the 4-member team (`Syed Razi Hussnain Shah`, `Arman`, `Umar Islam`, `Abdul Rahman`).
 3. **Services (`/services`)** — Detailed breakdown of all 6 services (deliverables + business benefits), direct **Get a Quote** buttons that pre-select the service on Contact, and the full **Pakistan (PKR) / International (USD)** pricing section.
 4. **Portfolio (`/portfolio`)** — Category filter tabs (`All Projects`, `Websites`, `Branding`, `Graphic Design`, `Other Digital Solutions`), featured **NOIRÉ CONSTRUCTION** live demo (`https://noireconstruction.razi85512.workers.dev/`), concept project previews, and `"New Projects Coming Soon"` handling.
 5. **Contact Us (`/contact`)** — Remote agency contact info, working hours, direct Email / Call / WhatsApp buttons, and a validated project inquiry form (including Country, Budget, and pre-selected Package/Service) that prepares a structured WhatsApp message for visitor review before sending.

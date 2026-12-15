@@ -47,6 +47,7 @@ export interface TeamMember {
   index: string;
   name: string;
   initials: string;
+  iconKey: 'developer' | 'qa' | 'relations' | 'outreach';
   position: string;
   photoUrl?: string;
   responsibilities: string[];
@@ -221,12 +222,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     index: '01',
     name: 'Syed Razi Hussnain Shah',
     initials: 'SR',
-    position: 'Founder & Web Developer',
+    iconKey: 'developer',
+    position: 'Web Developer & Founder',
     responsibilities: [
       'Website design and development',
+      'Website customization',
       'Technical implementation',
-      'Project direction',
-      'Digital solutions',
+      'Project deployment and final delivery',
     ],
   },
   {
@@ -234,12 +236,13 @@ export const TEAM_MEMBERS: TeamMember[] = [
     index: '02',
     name: 'Arman',
     initials: 'AR',
-    position: 'Quality Assurance (QA) Tester',
+    iconKey: 'qa',
+    position: 'Quality Assurance Specialist',
     responsibilities: [
       'Website functionality testing',
-      'Bug identification',
-      'Mobile responsiveness testing',
-      'Quality assurance',
+      'Desktop and mobile testing',
+      'Quality checks',
+      'Identifying and reporting technical issues',
     ],
   },
   {
@@ -247,13 +250,30 @@ export const TEAM_MEMBERS: TeamMember[] = [
     index: '03',
     name: 'Umar Islam',
     initials: 'UI',
+    iconKey: 'relations',
     position: 'Client Relations & Business Development Executive',
     responsibilities: [
-      'Client communication',
-      'Understanding project requirements',
-      'Client negotiations and coordination',
-      'Business development',
-      'Client relationship management',
+      'Finding potential business clients',
+      'Researching business opportunities',
+      'Providing business and contact information',
+      'Managing client relationships',
+      'Supporting business development and deal coordination',
+    ],
+  },
+  {
+    id: 'abdul-rahman',
+    index: '04',
+    name: 'Abdul Rahman',
+    initials: 'AB',
+    iconKey: 'outreach',
+    position: 'Sales Outreach Executive',
+    responsibilities: [
+      'Sending initial messages to potential clients',
+      'Making introductory business calls',
+      'Introducing VEXORA DIGITAL services',
+      'Identifying interested prospects',
+      'Following up with potential clients',
+      'Coordinating interested prospects for website demonstrations and booking discussions',
     ],
   },
 ];

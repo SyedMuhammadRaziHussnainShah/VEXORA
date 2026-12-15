@@ -7,7 +7,7 @@ import {
   type ContactFormValues,
 } from './contactForm';
 import { filterPortfolioProjects, normalizeRoute } from './portfolioFilter';
-import { PORTFOLIO_PROJECTS, PRICING_PACKAGES } from '../config/agencyConfig';
+import { PORTFOLIO_PROJECTS, PRICING_PACKAGES, TEAM_MEMBERS } from '../config/agencyConfig';
 
 const validValues: ContactFormValues = {
   fullName: 'Ayesha Khan',
@@ -119,4 +119,20 @@ test('pricing packages include all five requested tiers with Premium Business po
   assert.equal(popular[0].name, 'Premium Business');
   assert.equal(popular[0].pkrPrice, 'PKR 35,000');
   assert.equal(popular[0].usdPrice, '$199');
+});
+
+test('team members include all four official roles including Abdul Rahman', () => {
+  assert.equal(TEAM_MEMBERS.length, 4);
+  assert.deepEqual(
+    TEAM_MEMBERS.map((m) => [m.name, m.position]),
+    [
+      ['Syed Razi Hussnain Shah', 'Web Developer & Founder'],
+      ['Arman', 'Quality Assurance Specialist'],
+      ['Umar Islam', 'Client Relations & Business Development Executive'],
+      ['Abdul Rahman', 'Sales Outreach Executive'],
+    ],
+  );
+  const abdul = TEAM_MEMBERS[3];
+  assert.equal(abdul.responsibilities.length, 6);
+  assert.ok(!abdul.responsibilities.join(' ').toLowerCase().includes('lead generation researcher'));
 });
