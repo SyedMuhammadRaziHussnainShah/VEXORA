@@ -19,13 +19,12 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
   const [selectedConcept, setSelectedConcept] = useState<PortfolioProject | null>(null);
 
   const visibleProjects = filterPortfolioProjects(PORTFOLIO_PROJECTS, activeCategory);
-  const featuredLiveDemo =
+  const featuredLiveDemos =
     activeCategory === 'All Projects' || activeCategory === 'Websites'
-      ? visibleProjects.find((p) => p.id === 'noire-construction')
-      : undefined;
-  const gridProjects = featuredLiveDemo
-    ? visibleProjects.filter((p) => p.id !== featuredLiveDemo.id)
-    : visibleProjects;
+      ? visibleProjects.filter((p) => Boolean(p.projectUrl))
+      : [];
+  const featuredIds = new Set(featuredLiveDemos.map((p) => p.id));
+  const gridProjects = visibleProjects.filter((p) => !featuredIds.has(p.id));
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8 space-y-12">
@@ -72,61 +71,72 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
         })}
       </div>
 
-      {/* Featured NOIRÉ CONSTRUCTION Live Demo Showcase */}
-      {featuredLiveDemo && (
-        <article className="overflow-hidden rounded-2xl border border-[#087BFF]/45 bg-gradient-to-br from-[#071426] via-[#05070D] to-[#071426] p-6 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/15 bg-[#05070D]">
-                <ResilientImage
-                  src={featuredLiveDemo.imageUrl || ''}
-                  alt="NOIRÉ CONSTRUCTION luxury black and gold website concept preview"
-                  fallbackTitle={featuredLiveDemo.name}
-                  loading="eager"
-                  className="h-full w-full object-cover"
-                />
+      {/* Featured Live Demo Concept Showcases */}
+      {featuredLiveDemos.length > 0 && (
+        <section aria-label="Live concept demonstrations" className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          {featuredLiveDemos.map((demo) => (
+            <article
+              key={demo.id}
+              className="flex flex-col justify-between overflow-hidden rounded-2xl border border-[#087BFF]/45 bg-gradient-to-br from-[#071426] via-[#05070D] to-[#071426] p-6 sm:p-7"
+            >
+              <div className="space-y-5">
+                <div className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/15 bg-[#05070D]">
+                  <ResilientImage
+                    src={demo.imageUrl || ''}
+                    alt={`${demo.name} website concept preview`}
+                    fallbackTitle={demo.name}
+                    loading="eager"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#C8CED8]/85">
+                    <span>{demo.displayCategory || demo.category}</span>
+                    {demo.projectType && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{demo.projectType}</span>
+                      </>
+                    )}
+                    <span aria-hidden="true">·</span>
+                    <span className="font-semibold text-[#00C8FF]">
+                      {demo.conceptLabel || 'Concept / Demo Project'}
+                    </span>
+                  </div>
+
+                  <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                    {demo.name}
+                  </h2>
+
+                  <p className="text-sm leading-relaxed text-[#C8CED8] sm:text-base">
+                    {demo.description}
+                  </p>
+
+                  <div className="pt-1">
+                    <p className="text-xs font-semibold tracking-wide text-white/90 mb-2">
+                      Key Features
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#C8CED8]/80">
+                      {demo.deliverables.map((item, idx) => (
+                        <React.Fragment key={item}>
+                          {idx > 0 && <span aria-hidden="true">·</span>}
+                          <span>{item}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
 
-            <div className="lg:col-span-6 space-y-5">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[#C8CED8]/85">
-                <span>{featuredLiveDemo.displayCategory || featuredLiveDemo.category}</span>
-                <span aria-hidden="true">·</span>
-                <span className="font-semibold text-[#00C8FF]">
-                  {featuredLiveDemo.conceptLabel || 'Concept / Demo Project'}
-                </span>
-              </div>
-
-              <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                {featuredLiveDemo.name}
-              </h2>
-
-              <p className="text-base leading-relaxed text-[#C8CED8]">
-                {featuredLiveDemo.description}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#C8CED8]/75">
-                {featuredLiveDemo.deliverables.map((item, idx) => (
-                  <React.Fragment key={item}>
-                    {idx > 0 && <span aria-hidden="true">·</span>}
-                    <span>{item}</span>
-                  </React.Fragment>
-                ))}
-              </div>
-
-              <p className="text-xs text-[#C8CED8]/70">
-                VEXORA DIGITAL Concept / Demo Showcase — built to demonstrate luxury brand
-                presentation and architectural web design.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/10 pt-5">
                 <a
-                  href={featuredLiveDemo.projectUrl}
+                  href={demo.projectUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#087BFF] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:bg-[#00C8FF] hover:text-[#05070D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00C8FF]"
                 >
-                  <span>{featuredLiveDemo.ctaLabel || 'View Live Demo'}</span>
+                  <span>{demo.ctaLabel || 'View Live Demo'}</span>
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
 
@@ -142,9 +152,9 @@ export function PortfolioPage({ onNavigate }: PortfolioPageProps) {
                   <span>Request Similar Website</span>
                 </button>
               </div>
-            </div>
-          </div>
-        </article>
+            </article>
+          ))}
+        </section>
       )}
 
       {/* Portfolio Grid or Coming Soon State */}

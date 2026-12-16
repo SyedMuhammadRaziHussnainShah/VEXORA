@@ -58,6 +58,7 @@ export interface PortfolioProject {
   name: string;
   category: Exclude<PortfolioCategory, 'All Projects'>;
   displayCategory?: string;
+  projectType?: string;
   isConcept: boolean;
   conceptLabel?: string;
   description: string;
@@ -550,6 +551,30 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     projectUrl: 'https://noireconstruction.razi85512.workers.dev/',
     ctaLabel: 'View Live Demo',
     deliverables: ['Luxury Black & Gold UI', 'Responsive Layouts', 'Architectural Showcases'],
+    visualVariant: 'web',
+  },
+  {
+    id: 'noire-bistro',
+    name: 'NOIRÉ BISTRO',
+    category: 'Websites',
+    displayCategory: 'Restaurant & Café Website',
+    projectType: 'Premium Restaurant Website',
+    isConcept: true,
+    conceptLabel: 'Concept / Demo Project',
+    description:
+      'A sophisticated restaurant and café website concept featuring elegant burgundy and champagne styling, an interactive digital menu, beautiful food photography, an image gallery and a reservation inquiry experience.',
+    imageUrl: '/src/assets/images/noire_bistro_preview_1797411488237.jpg',
+    projectUrl: 'https://damositerestaurant.razi85512.workers.dev/',
+    ctaLabel: 'View Live Demo',
+    deliverables: [
+      'Premium Restaurant Homepage',
+      'About Us Page',
+      'Interactive Food Menu',
+      'Restaurant Gallery',
+      'Reservation Inquiry Form',
+      'WhatsApp Inquiry Integration',
+      'Responsive Mobile Design',
+    ],
     visualVariant: 'web',
   },
   {

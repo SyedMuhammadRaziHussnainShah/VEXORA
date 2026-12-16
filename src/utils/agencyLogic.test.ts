@@ -97,16 +97,24 @@ test('normalizeRoute maps paths and html variants accurately', () => {
   assert.equal(normalizeRoute('/unknown'), '/');
 });
 
-test('filterPortfolioProjects includes NOIRÉ CONSTRUCTION under Websites and handles empty category', () => {
+test('filterPortfolioProjects includes NOIRÉ CONSTRUCTION and NOIRÉ BISTRO under Websites', () => {
   const all = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'All Projects');
   assert.equal(all.length, PORTFOLIO_PROJECTS.length);
+
   assert.equal(all[0].name, 'NOIRÉ CONSTRUCTION');
   assert.equal(all[0].isConcept, true);
   assert.equal(all[0].projectUrl, 'https://noireconstruction.razi85512.workers.dev/');
 
+  assert.equal(all[1].name, 'NOIRÉ BISTRO');
+  assert.equal(all[1].displayCategory, 'Restaurant & Café Website');
+  assert.equal(all[1].projectType, 'Premium Restaurant Website');
+  assert.equal(all[1].isConcept, true);
+  assert.equal(all[1].projectUrl, 'https://damositerestaurant.razi85512.workers.dev/');
+  assert.equal(all[1].deliverables.length, 7);
+
   const webOnly = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'Websites');
   assert.ok(webOnly.every((item) => item.category === 'Websites'));
-  assert.equal(webOnly.length, 2);
+  assert.equal(webOnly.length, 3);
 
   const otherOnly = filterPortfolioProjects(PORTFOLIO_PROJECTS, 'Other Digital Solutions');
   assert.equal(otherOnly.length, 0);
