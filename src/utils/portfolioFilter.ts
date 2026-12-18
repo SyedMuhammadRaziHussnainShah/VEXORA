@@ -15,21 +15,21 @@ export const ROUTE_META: Record<AppRoute, RouteMeta> = {
     label: 'Home',
     title: 'VEXORA DIGITAL | Professional Digital Solutions Agency',
     description:
-      'VEXORA DIGITAL provides professional website design and development, branding, graphic design, digital marketing, SEO, e-commerce, and custom digital solutions.',
+      'VEXORA DIGITAL provides professional website design and development, custom website development, branding and graphic design, and domain and hosting setup.',
   },
   '/about': {
     route: '/about',
     label: 'About Us',
     title: 'About Us | VEXORA DIGITAL',
     description:
-      'Learn about VEXORA DIGITAL, our mission, vision, core values, and the dedicated four-member team delivering remote digital solutions.',
+      'Learn about VEXORA DIGITAL, our mission, vision, core values, and the specialist team delivering remote web and brand solutions.',
   },
   '/services': {
     route: '/services',
     label: 'Services',
     title: 'Our Services | VEXORA DIGITAL',
     description:
-      'Explore VEXORA DIGITAL services including website design and development, branding, digital marketing, SEO, domain and hosting setup, e-commerce, and custom digital solutions.',
+      'Explore VEXORA DIGITAL services including website design and development, custom website development, branding and graphic design, and domain and hosting setup.',
   },
   '/portfolio': {
     route: '/portfolio',

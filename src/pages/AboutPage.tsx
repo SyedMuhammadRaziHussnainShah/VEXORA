@@ -6,9 +6,8 @@ import {
   Compass,
   Globe,
   Handshake,
-  PhoneCall,
-  ShieldCheck,
   Target,
+  User,
 } from 'lucide-react';
 import {
   AGENCY_INFO,
@@ -22,12 +21,10 @@ function TeamRoleIcon({ iconKey }: { iconKey: TeamMember['iconKey'] }) {
   switch (iconKey) {
     case 'developer':
       return <Code2 className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
-    case 'qa':
-      return <ShieldCheck className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
+    case 'member':
+      return <User className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
     case 'relations':
       return <Handshake className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
-    case 'outreach':
-      return <PhoneCall className="h-5 w-5 text-[#00C8FF]" aria-hidden="true" />;
   }
 }
 
@@ -136,7 +133,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         </div>
       </section>
 
-      {/* Our Four-Member Team */}
+      {/* Our Team */}
       <section className="space-y-8">
         <div className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#00C8FF]">
@@ -146,19 +143,19 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Meet The Team Behind VEXORA DIGITAL
           </h2>
           <p className="text-base leading-relaxed text-[#C8CED8]">
-            A dedicated four-member team combining web development, quality assurance,
-            client relations, and direct sales outreach.
+            Our agency combines web development, client coordination, and digital execution to
+            deliver dependable online solutions.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {TEAM_MEMBERS.map((member) => (
             <article
               key={member.id}
               className="group flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#071426]/65 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#087BFF]/60 hover:bg-[#071426]"
             >
               <div className="space-y-5">
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center justify-start">
                   {member.photoUrl ? (
                     <img
                       src={member.photoUrl}
@@ -175,9 +172,6 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                       <TeamRoleIcon iconKey={member.iconKey} />
                     </div>
                   )}
-                  <span className="font-mono text-xs text-[#C8CED8]/60 tabular-nums">
-                    Team {member.index}
-                  </span>
                 </div>
 
                 <div className="space-y-1.5 min-h-[64px]">
@@ -189,22 +183,24 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   </p>
                 </div>
 
-                <div className="space-y-2.5 border-t border-white/10 pt-4">
-                  <div className="text-xs font-semibold text-[#C8CED8]/80">
-                    Responsibilities
+                {member.responsibilities.length > 0 && (
+                  <div className="space-y-2.5 border-t border-white/10 pt-4">
+                    <div className="text-xs font-semibold text-[#C8CED8]/80">
+                      Responsibilities
+                    </div>
+                    <ul className="space-y-2 text-xs leading-relaxed text-[#C8CED8]">
+                      {member.responsibilities.map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <CheckCircle2
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087BFF]"
+                            aria-hidden="true"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="space-y-2 text-xs leading-relaxed text-[#C8CED8]">
-                    {member.responsibilities.map((item) => (
-                      <li key={item} className="flex items-start gap-2">
-                        <CheckCircle2
-                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087BFF]"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                )}
               </div>
             </article>
           ))}
@@ -218,8 +214,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             Ready to Work Directly With Our Team?
           </h2>
           <p className="text-sm text-[#C8CED8]">
-            Share your goals and collaborate directly with our developer, QA, client
-            relations, and outreach specialists online.
+            Share your goals and collaborate directly with our team online from initial scoping
+            through project delivery.
           </p>
         </div>
         <button

@@ -41,7 +41,7 @@ export function PricingSection({ compact = false, onNavigate }: PricingSectionPr
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl space-y-3">
           <p className="text-xs font-semibold tracking-[0.2em] text-[#00C8FF]">
-            TRANSPARENT STARTING RATES
+            TRANSPARENT PACKAGE PRICING
           </p>
           <h2
             id="pricing-heading"
@@ -50,8 +50,8 @@ export function PricingSection({ compact = false, onNavigate }: PricingSectionPr
             {compact ? 'Flexible Pricing for Local & Global Clients' : 'Website & Digital Package Pricing'}
           </h2>
           <p className="text-base leading-relaxed text-[#C8CED8]">
-            Clear starting packages tailored for businesses in Pakistan as well as international
-            clients across the USA, UK, UAE, Canada, and Australia.
+            Clear website packages for businesses in Pakistan and international clients across
+            the USA, UK, UAE, Canada, and Australia—including first-year domain and hosting.
           </p>
         </div>
 
@@ -88,11 +88,12 @@ export function PricingSection({ compact = false, onNavigate }: PricingSectionPr
         </div>
       </div>
 
-      {/* 5 Package Architectural Grid */}
-      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      {/* 4 Package Architectural Grid */}
+      <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
         {PRICING_PACKAGES.map((pkg) => {
           const price = market === 'pakistan' ? pkg.pkrPrice : pkg.usdPrice;
           const isPopular = Boolean(pkg.isPopular);
+          const isCustomQuote = pkg.pkrPrice === 'Custom Quote' || pkg.usdPrice === 'Custom Quote';
 
           return (
             <article
@@ -109,8 +110,10 @@ export function PricingSection({ compact = false, onNavigate }: PricingSectionPr
                     <span className="text-xs font-semibold tracking-wider text-[#00C8FF]">
                       Popular Package
                     </span>
+                  ) : isCustomQuote ? (
+                    <span className="text-xs text-[#C8CED8]/70">Tailored Quotation</span>
                   ) : (
-                    <span className="text-xs text-[#C8CED8]/60">Starting Rate</span>
+                    <span className="text-xs text-[#C8CED8]/70">Package Rate</span>
                   )}
                 </div>
 
@@ -149,7 +152,7 @@ export function PricingSection({ compact = false, onNavigate }: PricingSectionPr
                       : 'border border-white/15 bg-[#05070D] text-white hover:border-[#00C8FF] hover:text-[#00C8FF]'
                   }`}
                 >
-                  <span>Inquire Now</span>
+                  <span>{isCustomQuote ? 'Request a Custom Quote' : 'Inquire Now'}</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>

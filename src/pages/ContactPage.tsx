@@ -190,13 +190,28 @@ export function ContactPage({
 
               <div className="flex items-start gap-3.5">
                 <Clock className="mt-0.5 h-5 w-5 shrink-0 text-[#00C8FF]" aria-hidden="true" />
-                <div>
-                  <dt className="text-xs text-[#C8CED8]/70">Working Hours</dt>
-                  <dd className="mt-0.5 font-medium text-white">
-                    {AGENCY_INFO.workingHours.weekdays}
-                  </dd>
-                  <dd className="text-xs text-[#C8CED8]/80">
-                    {AGENCY_INFO.workingHours.sunday} · {AGENCY_INFO.workingHours.timezone}
+                <div className="w-full">
+                  <dt className="text-xs text-[#C8CED8]/70">
+                    Working Hours ({AGENCY_INFO.workingHours.timezone})
+                  </dt>
+                  <dd className="mt-1.5">
+                    <ul className="space-y-1 text-xs">
+                      {AGENCY_INFO.workingHours.schedule.map((entry) => (
+                        <li
+                          key={entry.day}
+                          className="flex items-center justify-between gap-4 border-b border-white/5 pb-1 last:border-b-0 last:pb-0"
+                        >
+                          <span className="text-[#C8CED8]">{entry.day}</span>
+                          <span
+                            className={`font-medium tabular-nums ${
+                              entry.hours === 'Closed' ? 'text-[#C8CED8]/60' : 'text-white'
+                            }`}
+                          >
+                            {entry.hours}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </dd>
                 </div>
               </div>
@@ -406,7 +421,7 @@ export function ContactPage({
                   type="text"
                   value={values.budget}
                   onChange={(e) => handleChange('budget', e.target.value)}
-                  placeholder="e.g. $199 or PKR 35,000"
+                  placeholder="e.g. $279 or PKR 40,000"
                   className="w-full min-h-[44px] rounded-lg border border-white/15 bg-[#05070D] px-3.5 py-2.5 text-sm text-white placeholder:text-[#C8CED8]/45 focus:border-[#00C8FF] focus:outline-none"
                 />
               </div>

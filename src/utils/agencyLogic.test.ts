@@ -7,7 +7,15 @@ import {
   type ContactFormValues,
 } from './contactForm';
 import { filterPortfolioProjects, normalizeRoute } from './portfolioFilter';
-import { PORTFOLIO_PROJECTS, PRICING_PACKAGES, TEAM_MEMBERS } from '../config/agencyConfig';
+import {
+  AGENCY_INFO,
+  CONTACT_SERVICE_OPTIONS,
+  PORTFOLIO_PROJECTS,
+  PRICING_DISCLOSURES,
+  PRICING_PACKAGES,
+  SERVICES_LIST,
+  TEAM_MEMBERS,
+} from '../config/agencyConfig';
 
 const validValues: ContactFormValues = {
   fullName: 'Ayesha Khan',
@@ -15,10 +23,10 @@ const validValues: ContactFormValues = {
   phone: '+92 300 1234567',
   businessName: 'Crescent Studio',
   country: 'United Arab Emirates (UAE)',
-  service: 'E-Commerce Solutions',
-  selectedPackage: 'Premium Business (PKR 35,000)',
-  budget: '$500 – $1,000',
-  projectDetails: 'We need a clean online storefront with mobile checkout.',
+  service: 'Custom Website Development',
+  selectedPackage: 'Premium Business Website (PKR 60,000)',
+  budget: '$399',
+  projectDetails: 'We need a clean online storefront inquiry experience with mobile design.',
 };
 
 test('validateContactForm rejects empty required fields', () => {
@@ -72,14 +80,14 @@ test('formatWhatsAppInquiryMessage includes country, package, and fallback value
   assert.ok(msg.includes('Phone: +92 300 1234567'));
   assert.ok(msg.includes('Business: Not specified'));
   assert.ok(msg.includes('Country: Not specified'));
-  assert.ok(msg.includes('Service: E-Commerce Solutions'));
+  assert.ok(msg.includes('Service: Custom Website Development'));
   assert.ok(!msg.includes('Package:'));
   assert.ok(msg.includes('Budget: Not specified'));
   assert.ok(msg.includes('Please contact me regarding the next steps.'));
 
   const withExtras = formatWhatsAppInquiryMessage(validValues);
   assert.ok(withExtras.includes('Country: United Arab Emirates (UAE)'));
-  assert.ok(withExtras.includes('Package: Premium Business (PKR 35,000)'));
+  assert.ok(withExtras.includes('Package: Premium Business Website (PKR 60,000)'));
 });
 
 test('buildWhatsAppInquiryUrl encodes target number and message cleanly', () => {
@@ -120,27 +128,71 @@ test('filterPortfolioProjects includes NOIRÉ CONSTRUCTION and NOIRÉ BISTRO und
   assert.equal(otherOnly.length, 0);
 });
 
-test('pricing packages include all five requested tiers with Premium Business popular', () => {
-  assert.equal(PRICING_PACKAGES.length, 5);
+test('pricing packages reflect updated rates, first-year domain/hosting, and Custom Quote', () => {
+  assert.equal(PRICING_PACKAGES.length, 4);
+
+  assert.equal(PRICING_PACKAGES[0].name, 'Basic Website');
+  assert.equal(PRICING_PACKAGES[0].pkrPrice, 'PKR 25,000');
+  assert.equal(PRICING_PACKAGES[0].usdPrice, '$179');
+
+  assert.equal(PRICING_PACKAGES[1].name, 'Business Website');
+  assert.equal(PRICING_PACKAGES[1].pkrPrice, 'PKR 40,000');
+  assert.equal(PRICING_PACKAGES[1].usdPrice, '$279');
+
   const popular = PRICING_PACKAGES.filter((p) => p.isPopular);
   assert.equal(popular.length, 1);
-  assert.equal(popular[0].name, 'Premium Business');
-  assert.equal(popular[0].pkrPrice, 'PKR 35,000');
-  assert.equal(popular[0].usdPrice, '$199');
+  assert.equal(popular[0].name, 'Premium Business Website');
+  assert.equal(popular[0].pkrPrice, 'PKR 60,000');
+  assert.equal(popular[0].usdPrice, '$399');
+
+  const customPkg = PRICING_PACKAGES[3];
+  assert.equal(customPkg.name, 'Custom Website');
+  assert.equal(customPkg.pkrPrice, 'Custom Quote');
+  assert.equal(customPkg.usdPrice, 'Custom Quote');
+  assert.ok(!JSON.stringify(PRICING_PACKAGES).includes('$499+'));
+  assert.ok(PRICING_DISCLOSURES.some((d) => d.includes('first-year domain')));
 });
 
-test('team members include all four official roles including Abdul Rahman', () => {
-  assert.equal(TEAM_MEMBERS.length, 4);
+test('services exclude Digital Marketing, E-Commerce, and SEO while keeping core offerings', () => {
+  assert.equal(SERVICES_LIST.length, 4);
+  assert.deepEqual(
+    SERVICES_LIST.map((s) => s.title),
+    [
+      'Website Design & Development',
+      'Custom Website Development',
+      'Branding & Graphic Design',
+      'Domain & Hosting Setup',
+    ],
+  );
+  const serialized = `${JSON.stringify(SERVICES_LIST)} ${JSON.stringify(CONTACT_SERVICE_OPTIONS)} ${JSON.stringify(PRICING_PACKAGES)}`.toLowerCase();
+  assert.ok(!serialized.includes('digital marketing'));
+  assert.ok(!serialized.includes('e-commerce'));
+  assert.ok(!serialized.includes('ecommerce'));
+  assert.ok(!serialized.includes('seo'));
+});
+
+test('business working hours are 5:00 PM – 11:00 PM Mon–Sat and Closed Sunday (PKT)', () => {
+  assert.equal(AGENCY_INFO.workingHours.weekdays, 'Monday – Saturday: 5:00 PM – 11:00 PM');
+  assert.equal(AGENCY_INFO.workingHours.sunday, 'Sunday: Closed');
+  assert.equal(AGENCY_INFO.workingHours.timezone, 'Pakistan Standard Time (PKT, UTC+5)');
+  assert.equal(AGENCY_INFO.workingHours.schedule.length, 7);
+  assert.equal(AGENCY_INFO.workingHours.schedule[6].day, 'Sunday');
+  assert.equal(AGENCY_INFO.workingHours.schedule[6].hours, 'Closed');
+});
+
+test('team members exclude Abdul Rahman and keep Founder, Arman (QA Tester), and Umar', () => {
+  assert.equal(TEAM_MEMBERS.length, 3);
   assert.deepEqual(
     TEAM_MEMBERS.map((m) => [m.name, m.position]),
     [
       ['Syed Razi Hussnain Shah', 'Web Developer & Founder'],
-      ['Arman', 'Quality Assurance Specialist'],
+      ['Arman', 'QA Tester'],
       ['Umar Islam', 'Client Relations & Business Development Executive'],
-      ['Abdul Rahman', 'Sales Outreach Executive'],
     ],
   );
-  const abdul = TEAM_MEMBERS[3];
-  assert.equal(abdul.responsibilities.length, 6);
-  assert.ok(!abdul.responsibilities.join(' ').toLowerCase().includes('lead generation researcher'));
+  const arman = TEAM_MEMBERS[1];
+  assert.equal(arman.responsibilities.length, 4);
+  const serializedTeam = JSON.stringify(TEAM_MEMBERS).toLowerCase();
+  assert.ok(!serializedTeam.includes('abdul'));
+  assert.ok(!serializedTeam.includes('ceo'));
 });

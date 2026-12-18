@@ -132,7 +132,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </div>
 
                 {/* Compact Core Capabilities Row */}
-                <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 px-1 text-xs text-[#C8CED8] sm:grid-cols-3">
+                <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5 px-1 text-xs text-[#C8CED8]">
                   {SERVICES_LIST.map((service) => (
                     <div key={service.id} className="flex items-center gap-2 truncate">
                       <CheckCircle2
@@ -162,7 +162,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h2>
               <p className="text-base leading-relaxed text-[#C8CED8]">
                 {AGENCY_INFO.description} Operating remotely from Pakistan, our dedicated
-                four-member team partners smoothly with clients across{' '}
+                agency team partners smoothly with clients across{' '}
                 {AGENCY_INFO.internationalRegions.join(', ')}—combining responsive engineering,
                 structured QA testing, and clear communication from initial brief to launch.
               </p>
@@ -216,7 +216,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </button>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
           {SERVICES_LIST.map((service) => (
             <article
               key={service.id}
@@ -273,8 +273,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 Why Choose VEXORA DIGITAL
               </h2>
               <p className="text-base text-[#C8CED8]">
-                A focused four-member team committed to clarity, modern engineering, and
-                dependable execution.
+                An established remote digital agency committed to clarity, modern engineering,
+                and dependable execution.
               </p>
             </div>
             <button

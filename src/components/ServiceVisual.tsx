@@ -2,9 +2,7 @@ import React from 'react';
 import {
   Globe,
   Palette,
-  TrendingUp,
   Server,
-  ShoppingCart,
   Cpu,
 } from 'lucide-react';
 import type { ServiceItem } from '../config/agencyConfig';
@@ -21,12 +19,8 @@ export function ServiceIcon({
       return <Globe className={className} aria-hidden="true" />;
     case 'branding':
       return <Palette className={className} aria-hidden="true" />;
-    case 'marketing':
-      return <TrendingUp className={className} aria-hidden="true" />;
     case 'hosting':
       return <Server className={className} aria-hidden="true" />;
-    case 'ecommerce':
-      return <ShoppingCart className={className} aria-hidden="true" />;
     case 'custom':
       return <Cpu className={className} aria-hidden="true" />;
   }
@@ -40,7 +34,7 @@ export function ArchitecturalPreview({
   variant,
   label,
 }: {
-  variant: 'web' | 'branding' | 'marketing' | 'hosting' | 'ecommerce' | 'custom' | 'graphic';
+  variant: 'web' | 'branding' | 'hosting' | 'custom' | 'graphic';
   label: string;
 }) {
   return (
@@ -103,22 +97,6 @@ export function ArchitecturalPreview({
         </div>
       )}
 
-      {variant === 'marketing' && (
-        <div className="relative flex h-full flex-col justify-between rounded-lg border border-white/10 bg-[#05070D]/90 p-4">
-          <div className="flex items-center justify-between">
-            <div className="h-2.5 w-28 rounded bg-white/25" />
-            <div className="h-2.5 w-12 rounded bg-[#00C8FF]/60" />
-          </div>
-          <div className="flex items-end gap-2.5 pt-4 h-28">
-            <div className="flex-1 rounded-t bg-white/10 h-[35%]" />
-            <div className="flex-1 rounded-t bg-white/15 h-[52%]" />
-            <div className="flex-1 rounded-t bg-[#087BFF]/55 h-[68%]" />
-            <div className="flex-1 rounded-t bg-[#087BFF]/80 h-[82%]" />
-            <div className="flex-1 rounded-t bg-gradient-to-t from-[#087BFF] to-[#00C8FF] h-full" />
-          </div>
-        </div>
-      )}
-
       {variant === 'hosting' && (
         <div className="relative flex h-full flex-col justify-center gap-2.5 rounded-lg border border-white/10 bg-[#05070D]/90 p-4">
           {['DNS Routing', 'SSL / HTTPS', 'Edge Deploy'].map((row, idx) => (
@@ -134,23 +112,6 @@ export function ArchitecturalPreview({
               >
                 HTTPS
               </span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {variant === 'ecommerce' && (
-        <div className="relative grid h-full grid-cols-3 gap-2.5 rounded-lg border border-white/10 bg-[#05070D]/90 p-3.5">
-          {[0, 1, 2].map((item) => (
-            <div
-              key={item}
-              className="flex flex-col justify-between rounded-md border border-white/10 bg-[#071426]/70 p-2.5"
-            >
-              <div className="h-14 rounded bg-gradient-to-br from-white/10 to-[#087BFF]/20" />
-              <div className="space-y-1.5 pt-2">
-                <div className="h-2 w-4/5 rounded bg-white/60" />
-                <div className="h-2 w-1/2 rounded bg-[#00C8FF]/70" />
-              </div>
             </div>
           ))}
         </div>

@@ -8,11 +8,9 @@
 
 export type ServiceId =
   | 'website-design-development'
+  | 'custom-website-development'
   | 'branding-graphic-design'
-  | 'digital-marketing-seo'
-  | 'domain-hosting-setup'
-  | 'ecommerce-solutions'
-  | 'custom-digital-solutions';
+  | 'domain-hosting-setup';
 
 export type PortfolioCategory =
   | 'All Projects'
@@ -36,9 +34,7 @@ export interface ServiceItem {
   visualVariant:
     | 'web'
     | 'branding'
-    | 'marketing'
     | 'hosting'
-    | 'ecommerce'
     | 'custom';
 }
 
@@ -47,7 +43,7 @@ export interface TeamMember {
   index: string;
   name: string;
   initials: string;
-  iconKey: 'developer' | 'qa' | 'relations' | 'outreach';
+  iconKey: 'developer' | 'member' | 'relations';
   position: string;
   photoUrl?: string;
   responsibilities: string[];
@@ -89,7 +85,7 @@ export const AGENCY_INFO = {
   serviceAvailability: 'Pakistan — Serving Clients Online / Remotely',
   internationalRegions: ['Pakistan', 'USA', 'UK', 'UAE', 'Canada', 'Australia'],
   description:
-    'VEXORA DIGITAL is a remote-based digital solutions agency focused on helping businesses establish, strengthen, and grow their digital presence through creative design, modern technology, and professional digital services.',
+    'VEXORA DIGITAL is a remote-based digital solutions agency focused on helping businesses establish, strengthen, and grow their digital presence through creative design, modern web engineering, and dependable digital services.',
   logoPath: '/assets/aistudio/Logo_ac5265d1.PNG',
   bannerPath: '/assets/aistudio/Banner_61f9aa6f.PNG',
   heroWorkspaceImage: '/src/assets/images/hero_digital_workspace_1797255301677.jpg',
@@ -101,9 +97,18 @@ export const AGENCY_INFO = {
   phoneDisplay: '+92 322 6883101',
   phoneHref: 'tel:+923226883101',
   workingHours: {
-    weekdays: 'Monday – Saturday: 11:00 AM – 7:00 PM',
+    weekdays: 'Monday – Saturday: 5:00 PM – 11:00 PM',
     sunday: 'Sunday: Closed',
     timezone: 'Pakistan Standard Time (PKT, UTC+5)',
+    schedule: [
+      { day: 'Monday', hours: '5:00 PM – 11:00 PM' },
+      { day: 'Tuesday', hours: '5:00 PM – 11:00 PM' },
+      { day: 'Wednesday', hours: '5:00 PM – 11:00 PM' },
+      { day: 'Thursday', hours: '5:00 PM – 11:00 PM' },
+      { day: 'Friday', hours: '5:00 PM – 11:00 PM' },
+      { day: 'Saturday', hours: '5:00 PM – 11:00 PM' },
+      { day: 'Sunday', hours: 'Closed' },
+    ],
   },
   copyright: '© 2026 VEXORA DIGITAL. All Rights Reserved.',
 } as const;
@@ -237,8 +242,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
     index: '02',
     name: 'Arman',
     initials: 'AR',
-    iconKey: 'qa',
-    position: 'Quality Assurance Specialist',
+    iconKey: 'member',
+    position: 'QA Tester',
     responsibilities: [
       'Website functionality testing',
       'Desktop and mobile testing',
@@ -261,22 +266,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
       'Supporting business development and deal coordination',
     ],
   },
-  {
-    id: 'abdul-rahman',
-    index: '04',
-    name: 'Abdul Rahman',
-    initials: 'AB',
-    iconKey: 'outreach',
-    position: 'Sales Outreach Executive',
-    responsibilities: [
-      'Sending initial messages to potential clients',
-      'Making introductory business calls',
-      'Introducing VEXORA DIGITAL services',
-      'Identifying interested prospects',
-      'Following up with potential clients',
-      'Coordinating interested prospects for website demonstrations and booking discussions',
-    ],
-  },
 ];
 
 export const SERVICES_LIST: ServiceItem[] = [
@@ -286,16 +275,15 @@ export const SERVICES_LIST: ServiceItem[] = [
     title: 'Website Design & Development',
     shortTitle: 'Web Design & Dev',
     shortDescription:
-      'Responsive business websites, landing pages, and custom web builds engineered for clarity and speed.',
+      'Responsive business websites, landing pages, and portfolio sites built for clarity, speed, and trust.',
     detailedDescription:
-      'We create modern, responsive, and professional websites that represent your brand and deliver excellent user experiences.',
+      'We create modern, responsive, and professional websites that represent your brand and deliver reliable user experiences across every screen size.',
     features: [
       'Business Websites',
       'Landing Pages',
       'Portfolio Websites',
       'Responsive Web Design',
       'Website Redesign',
-      'Custom Website Development',
     ],
     benefits: [
       'Builds immediate credibility with local and international visitors',
@@ -306,51 +294,51 @@ export const SERVICES_LIST: ServiceItem[] = [
     visualVariant: 'web',
   },
   {
-    id: 'branding-graphic-design',
+    id: 'custom-website-development',
     index: '02',
+    title: 'Custom Website Development',
+    shortTitle: 'Custom Websites',
+    shortDescription:
+      'Tailored websites engineered around your project size, specialized features, and business workflow.',
+    detailedDescription:
+      'Every business has unique requirements. We build custom websites scoped specifically to your desired functionality, interactive experiences, and operational goals.',
+    features: [
+      'Bespoke Architecture & Layouts',
+      'Custom Interactive Features',
+      'Business-Specific Workflows',
+      'Dedicated Technical Scoping',
+    ],
+    benefits: [
+      'Built directly around your requirements rather than rigid templates',
+      'Scalable structure tailored to your project size and complexity',
+      'End-to-end collaboration from planning through QA verification',
+    ],
+    deliverableSummary: 'Tailored web build scoped to your exact business requirements',
+    visualVariant: 'custom',
+  },
+  {
+    id: 'branding-graphic-design',
+    index: '03',
     title: 'Branding & Graphic Design',
     shortTitle: 'Branding & Design',
     shortDescription:
       'Cohesive visual identities, logos, promotional banners, and social graphics tailored to your audience.',
     detailedDescription:
-      'We develop creative visual identities and professional graphics that help businesses communicate their brand effectively.',
+      'We develop creative visual identities and professional graphics that help businesses communicate their brand cleanly and consistently.',
     features: [
       'Logo Design',
-      'Brand Identity',
+      'Brand Identity Systems',
       'Social Media Graphics',
       'Promotional Banners',
-      'Marketing Materials',
+      'Brand Collateral & Visual Assets',
     ],
     benefits: [
       'Consistent visual identity across websites, social channels, and print',
       'Memorable brand positioning that stands apart from generic templates',
-      'Print-ready and web-ready asset formats for ongoing campaigns',
+      'Web-ready and print-ready asset formats for ongoing campaigns',
     ],
     deliverableSummary: 'Complete brand kit and high-resolution digital assets',
     visualVariant: 'branding',
-  },
-  {
-    id: 'digital-marketing-seo',
-    index: '03',
-    title: 'Digital Marketing & SEO',
-    shortTitle: 'Marketing & SEO',
-    shortDescription:
-      'Structured search visibility, content planning, and social media strategy to strengthen your online reach.',
-    detailedDescription:
-      'We help businesses strengthen their online visibility through digital marketing strategies and search engine optimization.',
-    features: [
-      'SEO Optimization',
-      'Social Media Marketing',
-      'Digital Content Strategy',
-      'Online Brand Presence',
-    ],
-    benefits: [
-      'Stronger organic search visibility through clean technical structure',
-      'Clearer brand messaging aligned with target customer intent',
-      'Coordinated social presence supporting ongoing lead generation',
-    ],
-    deliverableSummary: 'On-page SEO structure and targeted digital campaign plan',
-    visualVariant: 'marketing',
   },
   {
     id: 'domain-hosting-setup',
@@ -360,66 +348,20 @@ export const SERVICES_LIST: ServiceItem[] = [
     shortDescription:
       'End-to-end domain configuration, hosting setup, SSL security, and reliable deployment workflows.',
     detailedDescription:
-      'We assist businesses with domain configuration, hosting setup, website deployment, and online accessibility.',
+      'We handle domain configuration, hosting setup, website deployment, and ongoing technical readiness so your launch is smooth and transparent.',
     features: [
-      'Domain Setup',
+      'Domain Setup & DNS Routing',
       'Hosting Configuration',
       'Website Deployment',
-      'SSL / HTTPS Setup',
+      'SSL / HTTPS Security Setup',
     ],
     benefits: [
       'Eliminates technical friction when taking a new website live',
       'Encrypted HTTPS access for visitor trust and browser security',
-      'Clean DNS and deployment workflows for fast updates',
+      'Transparent renewal guidance communicated clearly ahead of year two',
     ],
     deliverableSummary: 'Live production domain with HTTPS and DNS configuration',
     visualVariant: 'hosting',
-  },
-  {
-    id: 'ecommerce-solutions',
-    index: '05',
-    title: 'E-Commerce Solutions',
-    shortTitle: 'E-Commerce',
-    shortDescription:
-      'Clean online storefronts with structured product catalogs and smooth shopping cart experiences.',
-    detailedDescription:
-      'We create professional online shopping experiences that help businesses showcase products and manage their digital stores.',
-    features: [
-      'Online Store Development',
-      'Product Display',
-      'Shopping Cart Integration',
-      'E-Commerce Website Design',
-    ],
-    benefits: [
-      'Showcases products clearly with structured categories and mobile usability',
-      'Reduces checkout friction for customers browsing on phones',
-      'Scalable storefront layout ready for expanding product lines',
-    ],
-    deliverableSummary: 'Conversion-ready storefront with organized product views',
-    visualVariant: 'ecommerce',
-  },
-  {
-    id: 'custom-digital-solutions',
-    index: '06',
-    title: 'Custom Digital Solutions',
-    shortTitle: 'Custom Solutions',
-    shortDescription:
-      'Tailored web tools and interactive experiences scoped around your exact operational requirements.',
-    detailedDescription:
-      'We provide tailored digital solutions according to specific business requirements and project objectives.',
-    features: [
-      'Custom Web Solutions',
-      'Business-Specific Digital Tools',
-      'Interactive Web Experiences',
-      'Custom Project Development',
-    ],
-    benefits: [
-      'Built directly around your workflow instead of rigid off-the-shelf limits',
-      'Interactive tools and calculators that serve your specific audience',
-      'Direct collaboration from requirements scoping through QA testing',
-    ],
-    deliverableSummary: 'Bespoke scope aligned to your workflow and goals',
-    visualVariant: 'custom',
   },
 ];
 
@@ -427,90 +369,81 @@ export const PRICING_PACKAGES: PricingPackage[] = [
   {
     id: 'basic-website',
     name: 'Basic Website',
-    pkrPrice: 'PKR 15,000',
-    usdPrice: '$99',
-    summary: 'Clean single-page or starter online presence for new ventures and personal brands.',
+    pkrPrice: 'PKR 25,000',
+    usdPrice: '$179',
+    summary:
+      'Clean starter online presence for new businesses and personal brands, with first-year domain and hosting included.',
     features: [
+      'First-year domain & hosting included',
       'Responsive modern layout',
       'Essential brand & service sections',
-      'WhatsApp & contact integration',
-      'Basic on-page SEO metadata',
+      'WhatsApp & contact inquiry integration',
+      'Desktop & mobile QA check',
     ],
     recommendedService: 'Website Design & Development',
   },
   {
     id: 'business-website',
     name: 'Business Website',
-    pkrPrice: 'PKR 25,000',
-    usdPrice: '$149',
-    summary: 'Multi-section corporate website built to present services clearly and capture inquiries.',
+    pkrPrice: 'PKR 40,000',
+    usdPrice: '$279',
+    summary:
+      'Multi-section company website built to showcase services professionally and capture client inquiries.',
     features: [
-      'Multi-page architecture',
-      'Mobile & desktop QA verification',
-      'Structured inquiry form',
+      'First-year domain & hosting included',
+      'Multi-page responsive architecture',
+      'Structured inquiry form & WhatsApp flow',
       'Social media & contact links',
+      'Mobile & desktop QA verification',
     ],
     recommendedService: 'Website Design & Development',
   },
   {
     id: 'premium-business',
-    name: 'Premium Business',
-    pkrPrice: 'PKR 35,000',
-    usdPrice: '$199',
-    summary: 'Our flagship agency package for growing businesses seeking international polish.',
+    name: 'Premium Business Website',
+    pkrPrice: 'PKR 60,000',
+    usdPrice: '$399',
+    summary:
+      'Our flagship website package for established and growing businesses seeking international visual polish.',
     features: [
-      'Custom UI/UX & luxury visual polish',
+      'First-year domain & hosting included',
+      'Custom UI/UX & luxury brand polish',
       'Full multi-page architecture & portfolio',
-      'Complete SEO & Open Graph setup',
+      'SSL configuration & social share metadata',
       'Priority QA testing across viewports',
     ],
     recommendedService: 'Website Design & Development',
     isPopular: true,
   },
   {
-    id: 'ecommerce-website',
-    name: 'E-Commerce Website',
-    pkrPrice: 'PKR 50,000',
-    usdPrice: '$299',
-    summary: 'Structured online store designed to showcase products and streamline customer orders.',
+    id: 'custom-website',
+    name: 'Custom Website',
+    pkrPrice: 'Custom Quote',
+    usdPrice: 'Custom Quote',
+    summary:
+      'Every business has unique requirements. We create tailored websites based on your project size, desired features, functionality, and specific business needs. Get a personalized quotation for your project.',
     features: [
-      'Product catalog & category filtering',
-      'Shopping cart experience',
-      'Mobile-first product pages',
-      'Order inquiry or store setup',
+      'Tailored scope based on project size',
+      'Custom features & functionality',
+      'Domain & hosting aligned to specifications',
+      'Dedicated QA testing & deployment',
     ],
-    recommendedService: 'E-Commerce Solutions',
-  },
-  {
-    id: 'custom-solution',
-    name: 'Custom Solution',
-    pkrPrice: 'PKR 80,000+',
-    usdPrice: '$499+',
-    summary: 'Tailored web applications, interactive workflows, and specialized digital builds.',
-    features: [
-      'Bespoke architecture & features',
-      'Business-specific digital tools',
-      'Dedicated technical scoping',
-      'End-to-end QA & deployment guidance',
-    ],
-    recommendedService: 'Custom Digital Solutions',
+    recommendedService: 'Custom Website Development',
   },
 ];
 
 export const PRICING_DISCLOSURES = [
-  'All listed prices are starting rates.',
-  'Final quotations depend on specific project requirements and scope.',
-  'Domain registration and web hosting are not included unless agreed separately.',
-  'Custom integrations or specialized features may incur additional cost.',
+  'Basic, Business, and Premium Business package prices include first-year domain registration and hosting, subject to the package specifications and hosting requirements.',
+  'No unexpected mandatory domain or hosting fees are added at checkout for included fixed packages.',
+  'Standard domain and hosting renewal charges apply after the first year and are communicated transparently to clients.',
+  'Custom Website quotations and specialized third-party integrations are scoped transparently based on your exact project requirements.',
 ] as const;
 
 export const CONTACT_SERVICE_OPTIONS = [
   'Website Design & Development',
+  'Custom Website Development',
   'Branding & Graphic Design',
-  'Digital Marketing & SEO',
   'Domain & Hosting Setup',
-  'E-Commerce Solutions',
-  'Custom Digital Solutions',
   'Other',
 ] as const;
 
@@ -589,7 +522,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     imageUrl: '/src/assets/images/concept_web_architecture_1797255302107.jpg',
     projectUrl: '',
     ctaLabel: 'View Project',
-    deliverables: ['Responsive UI', 'Multi-Page Structure', 'SEO Metadata'],
+    deliverables: ['Responsive UI', 'Multi-Page Structure', 'Mobile-First Architecture'],
     visualVariant: 'web',
   },
   {
