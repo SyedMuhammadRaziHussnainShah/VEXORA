@@ -91,9 +91,9 @@ export const AGENCY_INFO = {
   heroWorkspaceImage: '/src/assets/images/hero_digital_workspace_1797255301677.jpg',
   email: 'digitalvexora09@gmail.com',
   emailHref: 'mailto:digitalvexora09@gmail.com',
-  whatsappDisplay: '+92 320 0020928',
-  whatsappDigits: '923200020928',
-  whatsappUrl: 'https://wa.me/923200020928',
+  whatsappDisplay: '+92 322 6883101',
+  whatsappDigits: '923226883101',
+  whatsappUrl: 'https://wa.me/923226883101',
   phoneDisplay: '+92 322 6883101',
   phoneHref: 'tel:+923226883101',
   workingHours: {

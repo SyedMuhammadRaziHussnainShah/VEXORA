@@ -91,8 +91,11 @@ test('formatWhatsAppInquiryMessage includes country, package, and fallback value
 });
 
 test('buildWhatsAppInquiryUrl encodes target number and message cleanly', () => {
-  const url = buildWhatsAppInquiryUrl(validValues, '923200020928');
-  assert.ok(url.startsWith('https://wa.me/923200020928?text='));
+  assert.equal(AGENCY_INFO.whatsappDisplay, '+92 322 6883101');
+  assert.equal(AGENCY_INFO.whatsappDigits, '923226883101');
+  assert.equal(AGENCY_INFO.whatsappUrl, 'https://wa.me/923226883101');
+  const url = buildWhatsAppInquiryUrl(validValues);
+  assert.ok(url.startsWith('https://wa.me/923226883101?text='));
   assert.ok(url.includes(encodeURIComponent('Name: Ayesha Khan')));
 });
 
